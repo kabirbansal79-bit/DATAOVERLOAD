@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 200px;
+
+            font-family: Arial, sans-serif;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(5, 15, 30, 0.55),
+                    rgba(5, 15, 30, 0.65)
+                ),
+                url("https://media.istockphoto.com/id/1254934253/photo/central-new-delhi.jpg?s=612x612&w=0&k=20&c=ulMHkg0dhK7z6-K3t2Msa6oSe-VmHkUtdqgTUFER-jQ=");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+        }
+
+        /* MAIN CONTENT */
+
+        .mission-container {
+            max-width: 850px;
+            margin: 70px auto 0;
+            padding: 35px;
+
+            background: rgba(10, 25, 43, 0.75);
+            border: 1px solid rgba(160, 200, 220, 0.3);
+            border-radius: 12px;
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b8d0df;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-size: 21px;
+            line-height: 1.6;
+            margin-top: 35px;
+        }
+
+        /* BUTTONS */
+
+        button {
+            padding: 12px 22px;
+            margin: 7px;
+
+            background: rgba(25, 59, 86, 0.85);
+            color: white;
+
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+
+            font-size: 14px;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #28658a;
+            transform: translateY(-2px);
+        }
+
+        .topic-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* INPUTS */
+
+        input {
+            padding: 13px;
+            margin: 8px;
+            width: 190px;
+
+            background: rgba(15, 35, 52, 0.9);
+            color: white;
+
+            border: 1px solid #789bb3;
+            border-radius: 6px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #9edcff;
+        }
+
+        input::placeholder {
+            color: #b4c6d4;
+        }
+
+        /* NEXUS DIALOGUE */
+
+        #nexusBox {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: 75%;
+            padding: 15px;
+
+            background: transparent;
+            border: none;
+            box-shadow: none;
+
+            color: white;
+        }
+
+        #nexusBox h3 {
+            color: #8bd8ff;
+            letter-spacing: 3px;
+            font-size: 17px;
+            text-shadow: 0 2px 8px black;
+        }
+
+        #nexusText {
+            font-size: 17px;
+            line-height: 1.6;
+            color: white;
+            text-shadow: 0 2px 8px black;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .mission-container {
+                padding: 20px;
+            }
+
+            input {
+                width: 100%;
+                margin: 7px 0;
+            }
+
+            #nexusBox {
+                width: 95%;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Dubai</h1>
+</body>
+</html>

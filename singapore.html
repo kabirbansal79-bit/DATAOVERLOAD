@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction</title>
+
+    <style>
+        body {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("https://images.goway.com/production/styles/article_featured_image_3xl/s3/featured_images/Aerial%20view%20of%20Singapore%20skyline%20at%20night%20near%20Marina%20Bay%2C%20Singapore_shutterstock_1116483092.jpg.webp?VersionId=xutbyKEeyd7B6Ylf3r8IT.HTJiB0SCXO&h=426f1266&itok=P0FDaT1S");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #101827;
+
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #background {
+            transition: opacity 2s;
+        }
+        #container {
+            width: 90%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        #story {
+            font-size: clamp(22px, 4vw, 32px);
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1.5s;
+        }
+
+        #nexusBox {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70%;
+    padding: 20px;
+
+    background: #101827;
+    color: white;
+
+    border: 2px solid #00c8ff;
+    border-radius: 10px;
+
+    box-shadow: 0 0 20px #00c8ff55;
+}
+
+#nexusBox h3 {
+    color: #00c8ff;
+    letter-spacing: 3px;
+}
+
+#nexusText {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+        #start {
+            display: none;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            background: #1685db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        #start:hover {
+            background: #0865b5;
+        }
+
+        #nexusContinue {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #1685db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #nexusContinue:hover {
+            background: #0865b5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <div id="story"></div>
+
+        <button id="start" type="button" onclick="window.location.href='homemission.html'">
+            I'm ready
+        </button>
+
+        <div id="nexusBox" style="display: none;">
+    <h3>NEXUS // AI SYSTEM</h3>
+
+    <p id="nexusText"></p>
+
+    <button id="nexusContinue" type="button" onclick="nextMessage()">CONTINUE</button>
+</div>
+
+    </div>
+
+    <script>
+let messages = [];
+let messageIndex = 0;
+
+// Function to make NEXUS speak
+function nexusSpeak(dialogue) {
+
+    messages = dialogue;
+    messageIndex = 0;
+
+    document.getElementById("nexusBox").style.display = "block";
+
+    showMessage();
+}
+
+// Display the current message
+function showMessage() {
+
+    document.getElementById("nexusText").textContent =
+        messages[messageIndex];
+}
+
+// Move to the next message
+function nextMessage() {
+
+    messageIndex++;
+
+    if (messageIndex < messages.length) {
+        showMessage();
+    } else {
+        document.getElementById("nexusBox").style.display = "none";
+        document.getElementById("start").style.display = "block";
+    }
+}
+
+const scenes = [
+    "Welcome to DATABREACH.",
+    "Our systems have detected a data breach in Singapore.",
+    "Investigate the scene, recover the missing data, and help stop the attack."
+];
+
+nexusSpeak(scenes);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose a City</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: rgb(25, 25, 79);
+            background-image: url("https://elements-resized.envatousercontent.com/elements-video-cover-images/65334d47-17ba-4f18-9d7c-0fbe67193219/video_preview/video_preview_0002.jpg?w=500&cf_fit=cover&q=85&format=auto&s=147b581c3c6c3627cb35f951fb06b3d62f9ca93ed6112a4351d4c07c029675f9");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #world {
+            display: block;
+            max-width: 500px;
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        #cities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        #cities button {
+            min-width: 150px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #1685db;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #cities button:hover:not(:disabled) {
+            background: #0865b5;
+        }
+
+        #cities button:disabled {
+            background: #606070;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div id="cities">
+
+    <button id="delhi" type="button" onclick="startCity('delhi')">
+        New Delhi
+    </button>
+
+    <button id="dubai" disabled>
+        🔒 Dubai
+    </button>
+
+    <button id="mexico" disabled>
+        🔒 Mexico City
+    </button>
+
+    <button id="newyork" disabled>
+        🔒 New York
+    </button>
+
+    <button id="athens" disabled>
+        🔒 Athens
+    </button>
+
+    <button id="london" disabled>
+        🔒 London
+    </button>
+
+    <button id="glasgow" disabled>
+        🔒 Glasgow
+    </button>
+
+</div>
+<script>
+    function startCity(city) {
+        if (city === "delhi") {
+            window.location.href = "newdehli.html";
+        }
+    }
+</script>
+</body>
+</html>

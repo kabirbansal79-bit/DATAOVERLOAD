@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA BREACH | Rio de Janeiro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 220px;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 15, 30, 0.4), rgba(5, 15, 30, 0.6)),
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCdTO2rJPu89dHPrcAdKa-Kg3See68In862irR4KpAJwtJgYlr7XnMpag&s=10");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            padding: 12px 22px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            text-decoration: none;
+        }
+
+        #missionContent {
+            display: none;
+            max-width: 850px;
+            margin: 70px auto 0;
+            text-shadow: 0 2px 8px black;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+        }
+
+        .subtitle {
+            color: #c2d9e8;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: min(100%, 700px);
+            height: 350px;
+            margin: 20px auto;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(15, 35, 52, 0.9);
+        }
+
+        .histogram {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .answer-fields {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        input {
+            width: 190px;
+            padding: 13px;
+            border: 1px solid #789bb3;
+            border-radius: 6px;
+            outline: none;
+            background: rgba(15, 35, 52, 0.9);
+            color: white;
+        }
+
+        input:focus {
+            border-color: #9edcff;
+        }
+
+        input::placeholder {
+            color: #b4c6d4;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 7px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #28658a;
+            transform: translateY(-2px);
+        }
+
+        #answerFeedback {
+            min-height: 1.5em;
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            color: white;
+            text-align: left;
+            text-shadow: none;
+        }
+
+        #nexusBox h2 {
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #dce8f1;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            #missionContent {
+                margin-top: 80px;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="back-btn" href="homemission.html">← City Map</a>
+
+    <main id="missionContent">
+        <h1>Rio de Janeiro</h1>
+        <p class="subtitle">DATA BREACH // MISSION 03</p>
+        <h2>FREQUENCY DATA</h2>
+        <p>Recorded frequencies of reports of known alien resource/material sightings in a 100 km radius:</p>
+
+        <div class="chart-container">
+            <canvas id="frequencyChart" class="histogram" role="img"
+                    aria-label="Histogram of frequencies: 4, 8, 12, 9, 5, and 2">
+                Frequency data: 4, 8, 12, 9, 5, 2.
+            </canvas>
+        </div>
+
+        <p>Calculate the mean, median, mode, and range of the frequencies.</p>
+        <p>Enter the mean to two decimal places. Enter “no mode” if no value repeats.</p>
+
+        <div class="answer-fields">
+            <label for="meanAnswer">Mean
+                <input id="meanAnswer" type="number" step="any" placeholder="Mean">
+            </label>
+            <label for="medianAnswer">Median
+                <input id="medianAnswer" type="number" step="any" placeholder="Median">
+            </label>
+            <label for="modeAnswer">Mode
+                <input id="modeAnswer" type="text" placeholder="Mode or no mode">
+            </label>
+            <label for="rangeAnswer">Range
+                <input id="rangeAnswer" type="number" step="any" placeholder="Range">
+            </label>
+        </div>
+
+        <button type="button" onclick="checkRioAnswers()">Check Answers</button>
+        <p id="answerFeedback" role="status" aria-live="polite"></p>
+        <button id="returnToMap" type="button" style="display: none;"
+                onclick="window.location.href='homemission.html'">
+            Return to City Map
+        </button>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+        let nexusCompletion = function () {};
+
+        function nexusSpeak(dialogue, completion) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            nexusCompletion = completion;
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+            const completion = nexusCompletion;
+            nexusCompletion = function () {};
+            completion();
+        }
+
+        function checkRioAnswers() {
+            const inputs = [
+                { label: "mean", id: "meanAnswer" },
+                { label: "median", id: "medianAnswer" },
+                { label: "mode", id: "modeAnswer" },
+                { label: "range", id: "rangeAnswer" }
+            ];
+            const feedback = document.getElementById("answerFeedback");
+            const missingAnswers = inputs.filter(function (answer) {
+                return document.getElementById(answer.id).value.trim() === "";
+            });
+
+            if (missingAnswers.length > 0) {
+                inputs.forEach(function (answer) {
+                    const input = document.getElementById(answer.id);
+                    if (input.value.trim() === "") {
+                        input.setAttribute("aria-invalid", "true");
+                    } else {
+                        input.removeAttribute("aria-invalid");
+                    }
+                });
+                feedback.textContent = "Enter your " +
+                    missingAnswers.map(function (answer) {
+                        return answer.label;
+                    }).join(", ") + " answer" +
+                    (missingAnswers.length === 1 ? "" : "s") + " before checking.";
+                return;
+            }
+
+            const mode = document.getElementById("modeAnswer").value.trim().toLowerCase();
+            const correct = {
+                mean: Math.abs(document.getElementById("meanAnswer").valueAsNumber - (40 / 6)) <= 0.005,
+                median: document.getElementById("medianAnswer").valueAsNumber === 6.5,
+                mode: mode === "no mode" || mode === "none",
+                range: document.getElementById("rangeAnswer").valueAsNumber === 10
+            };
+            const incorrectAnswers = [];
+
+            inputs.forEach(function (answer) {
+                const isCorrect = correct[answer.label];
+                document.getElementById(answer.id).setAttribute("aria-invalid", String(!isCorrect));
+                if (!isCorrect) {
+                    incorrectAnswers.push(answer.label);
+                }
+            });
+
+            if (incorrectAnswers.length > 0) {
+                feedback.textContent = "Not quite. Check your " +
+                    incorrectAnswers.join(", ") + " answer" +
+                    (incorrectAnswers.length === 1 ? "" : "s") + ".";
+                return;
+            }
+
+            feedback.textContent = "";
+            document.getElementById("missionContent").style.display = "none";
+            document.getElementById("returnToMap").style.display = "none";
+            nexusSpeak([
+            "Good job! Your statistics are correct. The new addition to your code is A, the code is now D8A",
+                "Continue to unlock New York and return to the city map."
+            ], function () {
+                localStorage.setItem("isuNewYorkUnlocked", "true");
+                document.getElementById("missionContent").style.display = "block";
+                document.getElementById("returnToMap").style.display = "inline-block";
+                feedback.textContent = "Correct! New York is unlocked.";
+            });
+        }
+
+        nexusSpeak([
+            "The data shows that there are 6 reports of different alien materials found in the area.",
+            "The frequency values are 4, 8, 12, 9, 5, and 2.",
+            "You need to calculate the mean, median, mode, and range of these values.",
+            "Once you have calculated these values, enter them into the input fields below.",
+            "Remember to enter the mean value with two decimal places."
+        ], function () {
+            document.getElementById("missionContent").style.display = "block";
+            createRioChart();
+        });
+    </script>
+    <script src="mission-timer.js"></script>
+</body>
+</html>

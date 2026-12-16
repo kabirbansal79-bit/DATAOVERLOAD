@@ -61,19 +61,19 @@
         New Delhi
     </button>
 
-    <button id="dubai" disabled>
+    <button id="dubai" type="button" disabled onclick="startCity('dubai')">
         🔒 Dubai
     </button>
 
-    <button id="mexico" disabled>
-        🔒 Mexico City
+    <button id="rio" type="button" disabled onclick="startCity('rio')">
+        🔒 Rio de Janeiro
     </button>
 
-    <button id="newyork" disabled>
+    <button id="newyork" type="button" disabled onclick="startCity('newyork')">
         🔒 New York
     </button>
 
-    <button id="athens" disabled>
+    <button id="athens" type="button" disabled onclick="startCity('athens')">
         🔒 Athens
     </button>
 
@@ -87,11 +87,42 @@
 
 </div>
 <script>
+    function updateCityUnlocks() {
+        const dubaiButton = document.getElementById("dubai");
+        const dubaiUnlocked = localStorage.getItem("isuDubaiUnlocked") === "true";
+        const rioButton = document.getElementById("rio");
+        const rioUnlocked = localStorage.getItem("isuRioUnlocked") === "true";
+        const newYorkButton = document.getElementById("newyork");
+        const newYorkUnlocked = localStorage.getItem("isuNewYorkUnlocked") === "true";
+        const athensButton = document.getElementById("athens");
+        const athensUnlocked = localStorage.getItem("isuAthensUnlocked") === "true";
+
+        dubaiButton.disabled = !dubaiUnlocked;
+        dubaiButton.textContent = dubaiUnlocked ? "Dubai" : "🔒 Dubai";
+        rioButton.disabled = !rioUnlocked;
+        rioButton.textContent = rioUnlocked ? "Rio de Janeiro" : "🔒 Rio de Janeiro";
+        newYorkButton.disabled = !newYorkUnlocked;
+        newYorkButton.textContent = newYorkUnlocked ? "New York" : "🔒 New York";
+        athensButton.disabled = !athensUnlocked;
+        athensButton.textContent = athensUnlocked ? "Athens" : "🔒 Athens";
+    }
+
     function startCity(city) {
         if (city === "delhi") {
             window.location.href = "newdehli.html";
+        } else if (city === "dubai" && localStorage.getItem("isuDubaiUnlocked") === "true") {
+            window.location.href = "dubai.html";
+        } else if (city === "rio" && localStorage.getItem("isuRioUnlocked") === "true") {
+            window.location.href = "riodejaneiro.html";
+        } else if (city === "newyork" && localStorage.getItem("isuNewYorkUnlocked") === "true") {
+            window.location.href = "newyork.html";
+        } else if (city === "athens" && localStorage.getItem("isuAthensUnlocked") === "true") {
+            window.location.href = "athens.html";
         }
     }
+
+    updateCityUnlocks();
+    window.addEventListener("pageshow", updateCityUnlocks);
 </script>
 </body>
 </html>

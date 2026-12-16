@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA BREACH | New York</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 220px;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 15, 30, 0.55), rgba(5, 15, 30, 0.65)),
+                url("https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://images.ntmllc.com/v4/destination/United-States/New-York/112100_SCN_NewYork_iStock901277560_ZAB1A1/New-York-Scenery.jpg?tr=w-656%2Ch-390%2Cfo-auto");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            padding: 12px 22px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            text-decoration: none;
+        }
+
+        #missionContent {
+            display: none;
+            max-width: 850px;
+            margin: 70px auto 0;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .subtitle,
+        .mission-text {
+            color: #dce8f1;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px black;
+        }
+
+        .box-plot-container {
+            position: relative;
+            width: min(100%, 700px);
+            height: 360px;
+            margin: 20px auto;
+            padding: 12px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(15, 35, 52, 0.9);
+        }
+
+        #boxPlot {
+            width: 100%;
+            height: 100%;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 7px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #28658a;
+            transform: translateY(-2px);
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            text-align: left;
+        }
+
+        #nexusBox h2 {
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            color: #dce8f1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            #missionContent {
+                margin-top: 80px;
+            }
+
+            .box-plot-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="back-btn" href="homemission.html">← City Map</a>
+
+    <main id="missionContent">
+        <h1>New York</h1>
+        <p class="subtitle">DATA BREACH // MISSION 04</p>
+        <p class="mission-text">
+            The box plot represents US Navy reports of alien trackers dropped in local waters.
+            Use the interquartile range (IQR), Q3 minus Q1, to decide what action to take.
+        </p>
+
+        <div class="box-plot-container">
+            <canvas id="boxPlot" role="img"
+                    aria-label="Box plot of US Navy alien tracker reports"></canvas>
+        </div>
+
+        <p class="mission-text">
+            If the IQR is greater than 10, ignore the threats. If it is 10 or less, take action.
+        </p>
+        <button type="button" onclick="takeAction()">TAKE ACTION</button>
+        <button type="button" onclick="ignoreThreats()">IGNORE THREATS</button>
+        <p id="decisionFeedback" role="status" aria-live="polite"></p>
+        <button id="returnToMap" type="button" style="display: none;"
+                onclick="window.location.href='homemission.html'">
+            Return to City Map
+        </button>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.4.4/build/index.umd.min.js"></script>
+    <script>
+        const sectorA = [
+            12, 15, 18, 20, 22, 24, 25,
+            27, 29, 30, 32, 35, 38, 45
+        ];
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+        let nexusCompletion = function () {};
+
+        function nexusSpeak(dialogue, completion) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            nexusCompletion = completion;
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+            const completion = nexusCompletion;
+            nexusCompletion = function () {};
+            completion();
+        }
+
+        function drawBoxPlot() {
+            if (typeof Chart === "undefined") {
+                throw new Error("Chart.js did not load.");
+            }
+            if (typeof ChartBoxPlot === "undefined") {
+                throw new Error("The Chart.js box plot plugin did not load.");
+            }
+
+            const canvas = document.getElementById("boxPlot");
+            new Chart(canvas, {
+                type: "boxplot",
+                data: {
+                    labels: ["Sector A"],
+                    datasets: [{
+                        label: "Network Activity",
+                        data: [sectorA],
+                        backgroundColor: "rgba(54, 162, 235, 0.5)",
+                        borderColor: "#36a2eb",
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "white"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: "white"
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: "white"
+                            },
+                            title: {
+                                display: true,
+                                text: "Activity Level",
+                                color: "white"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showMissionAgain() {
+            document.getElementById("missionContent").style.display = "block";
+        }
+
+        function takeAction() {
+            document.getElementById("missionContent").style.display = "none";
+            document.getElementById("decisionFeedback").textContent = "";
+            document.getElementById("returnToMap").style.display = "none";
+
+            nexusSpeak([
+                "You have chosen to take action. You are correct in your choice, as the IQR is less than or equal to 10, indicating that the values are close enough to be reliable.",
+                "We will let the Navy know to take action and investigate the threats further.",
+                "For now, good work. Your next letter is L, so the code is D8AL."
+            ], function () {
+                localStorage.setItem("isuAthensUnlocked", "true");
+                document.getElementById("missionContent").style.display = "block";
+                document.getElementById("returnToMap").style.display = "inline-block";
+                document.getElementById("decisionFeedback").textContent =
+                    "Correct choice. Athens is now unlocked.";
+            });
+        }
+
+        function ignoreThreats() {
+            document.getElementById("missionContent").style.display = "none";
+            nexusSpeak([
+                "Not quite, US Navy won't be happy!",
+                "The IQR is 10, so the reports are close enough to investigate. Choose TAKE ACTION."
+            ], showMissionAgain);
+        }
+
+        nexusSpeak([
+            "Welcome to New York.",
+            "We need your help to analyze the data and determine the best course of action.",
+            "The box plot represents US Navy reports of alien trackers dropped in local waters.",
+            "Calculate the interquartile range (IQR). The IQR is the difference between the third quartile (Q3) and the first quartile (Q1).",
+            "If the IQR is greater than 10, the US Navy recommends ignoring threats because the values are too spread out to be reliable. If it is 10 or less, the Navy recommends taking action because the values are close enough to be reliable.",
+            "Calculate the IQR and determine whether to take action or ignore threats."
+        ], function () {
+            document.getElementById("missionContent").style.display = "block";
+            drawBoxPlot();
+        });
+    </script>
+    <script src="mission-timer.js"></script>
+</body>
+</html>

@@ -26,6 +26,22 @@
 
             min-height: 100vh;
             margin: 0;
+            animation: pageFadeIn 450ms ease both;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+            }
         }
 
         #background {
@@ -111,12 +127,12 @@
 
         <div id="story"></div>
 
-        <button id="start" type="button" onclick="window.location.href='homemission.html'">
+        <button id="start" type="button" onclick="startMissionTimer(); window.location.href='homemission.html'">
             I'm ready
         </button>
 
         <div id="nexusBox" style="display: none;">
-    <h3>NEXUS // AI SYSTEM</h3>
+    <h3>NEXUS</h3>
 
     <p id="nexusText"></p>
 
@@ -162,13 +178,18 @@ function nextMessage() {
 
 const scenes = [
     "Welcome to DATABREACH.",
-    "Our systems have detected a data breach in Singapore.",
-    "Investigate the scene, recover the missing data, and help stop the attack."
+    "The world is under threat from a mysterious alien force that has infiltrated our data networks.",
+    "Cities all over the globe are experiencing data breaches, and have collected and intercepted alien data.",
+    "The UN has concluded that an attack is inevitable, and has tasked you with analyzing the alien data to uncover their plans.",
+    "You will be sent to various cities to investigate the alien data and prevent the impending attack.",
+    "You will recieve after each city mission completed, and enter the correct code before the time runs out to save the world! ",
+    "You only have 20 minutes! Good Luck!"
 ];
 
 nexusSpeak(scenes);
 
     </script>
 
+    <script src="mission-timer.js"></script>
 </body>
 </html>

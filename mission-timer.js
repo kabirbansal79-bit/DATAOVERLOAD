@@ -1,0 +1,100 @@
+(function () {
+    const storageKey = "isuMissionDeadline";
+    const durationMs = 20 * 60 * 1000;
+    let intervalId;
+    let isExpiring = false;
+
+    function getTimerElement() {
+        let timer = document.getElementById("missionTimer");
+
+        if (!timer) {
+            timer = document.createElement("div");
+            timer.id = "missionTimer";
+            timer.setAttribute("role", "timer");
+            timer.setAttribute("aria-label", "Mission time remaining");
+            timer.style.cssText = [
+                "position:fixed",
+                "top:16px",
+                "right:16px",
+                "z-index:10000",
+                "padding:10px 14px",
+                "color:#fff",
+                "background:rgba(12,28,45,.96)",
+                "border:1px solid #79a9c4",
+                "border-radius:8px",
+                "font:600 16px Arial,sans-serif",
+                "box-shadow:0 3px 12px rgba(0,0,0,.4)"
+            ].join(";");
+            document.body.appendChild(timer);
+        }
+
+        return timer;
+    }
+
+    function updateTimer() {
+        const deadline = Number(localStorage.getItem(storageKey));
+        if (!Number.isFinite(deadline) || deadline <= 0) {
+            return;
+        }
+
+        const remainingSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        if (remainingSeconds === 0) {
+            expireMission();
+            return;
+        }
+
+        const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+        const seconds = String(remainingSeconds % 60).padStart(2, "0");
+        const timer = getTimerElement();
+
+        timer.textContent = "Time remaining: " + minutes + ":" + seconds;
+        timer.style.borderColor = remainingSeconds <= 60 ? "#ff7070" : "#79a9c4";
+    }
+
+    function expireMission() {
+        if (isExpiring) {
+            return;
+        }
+
+        isExpiring = true;
+        if (intervalId !== undefined) {
+            window.clearInterval(intervalId);
+            intervalId = undefined;
+        }
+
+        localStorage.removeItem(storageKey);
+        localStorage.removeItem("isuDubaiUnlocked");
+        localStorage.removeItem("isuRioUnlocked");
+        localStorage.removeItem("isuNewYorkUnlocked");
+        localStorage.removeItem("isuAthensUnlocked");
+        window.location.replace("index.html");
+    }
+
+    function showTimer() {
+        if (!localStorage.getItem(storageKey)) {
+            return;
+        }
+
+        updateTimer();
+        if (localStorage.getItem(storageKey) && intervalId === undefined) {
+            intervalId = window.setInterval(updateTimer, 1000);
+        }
+    }
+
+    window.startMissionTimer = function () {
+        localStorage.setItem(storageKey, String(Date.now() + durationMs));
+
+        if (intervalId !== undefined) {
+            window.clearInterval(intervalId);
+            intervalId = undefined;
+        }
+
+        showTimer();
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", showTimer);
+    } else {
+        showTimer();
+    }
+})();

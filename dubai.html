@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>DATA BREACH | Dubai</title>
     <style>
 
         * {
@@ -13,7 +13,7 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 40px 20px 200px;
+            padding: 40px 20px 220px;
 
             font-family: Arial, sans-serif;
             color: white;
@@ -23,14 +23,13 @@
                     rgba(5, 15, 30, 0.55),
                     rgba(5, 15, 30, 0.65)
                 ),
-                url("https://media.istockphoto.com/id/1254934253/photo/central-new-delhi.jpg?s=612x612&w=0&k=20&c=ulMHkg0dhK7z6-K3t2Msa6oSe-VmHkUtdqgTUFER-jQ=");
+                url("https://www.pelago.com/img/destinations/dubai/0328-0215_dubai.jpg");
 
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
         }
 
-        /* BACK BUTTON */
 
         .back-btn {
             position: absolute;
@@ -38,40 +37,40 @@
             left: 25px;
         }
 
-        /* MAIN CONTENT */
 
         .mission-container {
             max-width: 850px;
-            margin: 70px auto 0;
-            padding: 35px;
-
-            background: rgba(10, 25, 43, 0.75);
-            border: 1px solid rgba(160, 200, 220, 0.3);
-            border-radius: 12px;
-
+            margin: 100px auto 0;
             text-align: center;
         }
 
         h1 {
-            font-size: 42px;
+            font-size: 45px;
             letter-spacing: 5px;
             margin-bottom: 10px;
+            text-shadow: 0 2px 10px black;
         }
 
         .subtitle {
-            color: #b8d0df;
+            color: #c2d9e8;
             letter-spacing: 2px;
             font-size: 13px;
             margin-bottom: 35px;
+            text-shadow: 0 2px 8px black;
         }
 
         h2 {
-            font-size: 21px;
-            line-height: 1.6;
+            font-size: 23px;
             margin-top: 35px;
+            text-shadow: 0 2px 8px black;
         }
 
-        /* BUTTONS */
+        .mission-text {
+            font-size: 17px;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px black;
+        }
+
 
         button {
             padding: 12px 22px;
@@ -165,11 +164,11 @@
         @media (max-width: 600px) {
 
             h1 {
-                font-size: 30px;
+                font-size: 32px;
             }
 
             .mission-container {
-                padding: 20px;
+                margin-top: 80px;
             }
 
             input {
@@ -186,6 +185,100 @@
     </style>
 </head>
 <body>
-    <h1>Dubai</h1>
+    <button onclick="window.location.href='homemission.html'" class="back-btn">
+        ← City Map
+    </button>
+
+    <main id="missionContent" class="mission-container">
+        <h1>DUBAI</h1>
+        <p class="subtitle">DATA BREACH // MISSION 02</p>
+
+        <h2>ALIEN ATTACK FREQUENCIES</h2>
+        <p class="mission-text">
+            The following values show alien attacks recorded per hour at eight observation posts:
+        </p>
+        <p class="mission-text">
+            2, 3, 3, 4, 4, 5, 6, 28
+        </p>
+        <p class="mission-text">
+            Identify the attack frequency that is an outlier.
+        </p>
+
+        <label for="outlierAnswer">Outlier frequency:</label>
+        <input id="outlierAnswer" type="number" step="1" aria-label="Outlier frequency" placeholder="Enter the outlier">
+        <button type="button" onclick="checkOutlier()">Check Answer</button>
+        <p id="outlierFeedback" role="status" aria-live="polite"></p>
+        <button id="returnToMap" type="button" style="display: none;" onclick="window.location.href='homemission.html'">
+            Return to City Map
+        </button>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h3>NEXUS</h3>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script>
+
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+
+        function nextcity() {
+            localStorage.setItem("isuRioUnlocked", "true");
+            document.getElementById("missionContent").style.display = "none";
+            document.getElementById("returnToMap").style.display = "none";
+            nexusSpeak([
+                "Looks like the data has an outlier. That could mean that wherever 28 threats were detected, the aliens are planning to attack next.",
+                "Rio de Janeiro is now unlocked. Remember NUMBER 8 for the code, which is now D8. Return to the city map to continue."
+            ]);
+        }
+
+        function nexusSpeak(dialogue) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+            document.getElementById("missionContent").style.display = "block";
+            document.getElementById("returnToMap").style.display = "inline-block";
+        }
+
+        function checkOutlier() {
+            const answer = document.getElementById("outlierAnswer");
+            const feedback = document.getElementById("outlierFeedback");
+
+            if (answer.value === "") {
+                answer.setAttribute("aria-invalid", "true");
+                feedback.textContent = "Enter the outlier frequency before checking.";
+                return;
+            }
+
+            const isCorrect = answer.valueAsNumber === 28;
+            answer.setAttribute("aria-invalid", String(!isCorrect));
+            if (isCorrect) {
+                feedback.textContent = "";
+                nextcity();
+            } else {
+                feedback.textContent = "Not quite. Look for the frequency farthest from the rest of the data.";
+            }
+        }
+    </script>
+    <script src="mission-timer.js"></script>
 </body>
 </html>

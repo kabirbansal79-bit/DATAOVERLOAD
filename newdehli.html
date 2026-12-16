@@ -204,14 +204,7 @@
             DATA BREACH // MISSION 01
         </p>
 
-        <div class="topic-buttons">
 
-            <button>Enter Mean</button>
-            <button>Enter Median</button>
-            <button>Enter Mode</button>
-            <button>Enter Range</button>
-
-        </div>
 
         <h2>MAGNITUDE DATA</h2>
 
@@ -225,11 +218,21 @@
 
         <div>
 
-            <input id="ans1s" placeholder="Enter mean value">
+            <input id="ans1s" type="number" step="any" placeholder="Enter mean value" aria-label="Mean">
 
-            <input id="ans2" placeholder="Enter median value">
+            <input id="ans2" type="number" step="any" placeholder="Enter median value" aria-label="Median">
+
+            <input id="ans3" type="number" step="any" placeholder="Enter mode value" aria-label="Mode">
+
+            <input id="ans4" type="number" step="any" placeholder="Enter range value" aria-label="Range">
 
         </div>
+
+        <button type="button" onclick="checkAnswers()">Check Answers</button>
+        <p id="answerFeedback" role="status" aria-live="polite"></p>
+        <button id="returnToMap" type="button" style="display: none;" onclick="window.location.href='homemission.html'">
+            Return to City Map
+        </button>
 
     </div>
 
@@ -253,6 +256,63 @@
 
         let messages = [];
         let messageIndex = 0;
+
+        function checkAnswers() {
+
+            const answers = [
+                { label: "enter 2 decimal places ", id: "ans1s", expected: 692 / 11, tolerance: 0.005 },
+                { label: "median", id: "ans2", expected: 67, tolerance: 0 },
+                { label: "mode", id: "ans3", expected: 67, tolerance: 0 },
+                { label: "range", id: "ans4", expected: 97, tolerance: 0 }
+            ];
+            const feedback = document.getElementById("answerFeedback");
+            const missingAnswers = answers.filter(function (answer) {
+                return document.getElementById(answer.id).value === "";
+            });
+
+            if (missingAnswers.length > 0) {
+                answers.forEach(function (answer) {
+                    const input = document.getElementById(answer.id);
+                    if (input.value === "") {
+                        input.setAttribute("aria-invalid", "true");
+                    } else {
+                        input.removeAttribute("aria-invalid");
+                    }
+                });
+                feedback.textContent = "Please enter your " +
+                    missingAnswers.map(function (answer) {
+                        return answer.label;
+                    }).join(", ") + " answer" +
+                    (missingAnswers.length === 1 ? "" : "s") + " before checking.";
+                return;
+            }
+
+            const incorrectAnswers = answers.filter(function (answer) {
+                const input = document.getElementById(answer.id);
+                const isCorrect = Math.abs(input.valueAsNumber - answer.expected) <= answer.tolerance;
+                input.setAttribute("aria-invalid", String(!isCorrect));
+                return !isCorrect;
+            });
+
+            if (incorrectAnswers.length === 0) {
+                localStorage.setItem("isuDubaiUnlocked", "true");
+                document.getElementById("returnToMap").style.display = "inline-block";
+                feedback.textContent = "";
+                document.getElementById("missionContent").style.display = "none";
+                nexusSpeak([
+                    "Excellent work. Your answers are correct.",
+                    "It seems that the mean value is more than 60, which the air force predicted means the chance of attack is much higher than expected. Thank you for your help",
+                    "Remember the uppercase letter D. It is the first letter of the code.",
+                    "Dubai is now unlocked. Continue to return to your mission, then use Return to City Map to proceed."
+                ]);
+            } else {
+                feedback.textContent = "Not quite. Check your " +
+                    incorrectAnswers.map(function (answer) {
+                        return answer.label;
+                    }).join(", ") + ".";
+            }
+
+        }
 
         function nexusSpeak(dialogue) {
 
@@ -299,7 +359,7 @@
 
             "Welcome to New Delhi, Agent.",
 
-            "An unknown intelligence has disrupted the city's data network.",
+            "The indian air force has reported missile info from the alien force .",
 
             "We have detected unusual patterns in the city's latest dataset.",
 
@@ -311,5 +371,6 @@
 
     </script>
 
+    <script src="mission-timer.js"></script>
 </body>
 </html>

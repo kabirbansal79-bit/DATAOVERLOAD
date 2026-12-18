@@ -280,9 +280,6 @@
                 }
             }
 
-            document.getElementById("graphContainer").style.display = "block";
-            createCalgaryChart(labels, values);
-
             const isCorrect = groupCount === 4 &&
                 values.every(function (value, index) {
                     return value === [16, 24, 32, 2][index];
@@ -298,6 +295,8 @@
                 return;
             }
 
+            document.getElementById("graphContainer").style.display = "block";
+            createCalgaryChart(labels, values);
             feedback.textContent = "";
             document.getElementById("returnToMap").style.display = "none";
             nexusSpeak([
@@ -327,7 +326,8 @@
             "The steep elevation mountains have brought us different alien frequencies.",
             "It is up to you to create the correct graph based on the data provided. The correct graph will be sent to the Canadian Military to analyze further.",
             "First, select the correct graph type, then input the data into the graph. Once you have completed the graph, submit it to see if it is correct.",
-            "Keep in mind, we want to look at what fraction of the frequency reports are in the HIGH DANGER range."
+            "Keep in mind, we want to look at what fraction of the frequency reports are in the HIGH DANGER range.",
+            "Enter the correct values for each group to complete the graph, because if you enter the wrong values, it will make the graph but it will not be correct. You will have to try again.",
         ], function () {
             document.getElementById("missionContent").style.display = "block";
         });

@@ -12,6 +12,14 @@
         "glasgow.html",
         "entercode.html"
     ];
+    const unlockKeys = [
+        "isuDubaiUnlocked",
+        "isuRioUnlocked",
+        "isuNewYorkUnlocked",
+        "isuCalgaryUnlocked",
+        "isuAthensUnlocked",
+        "isuGlasgowUnlocked"
+    ];
     const currentPage = window.location.pathname.split("/").pop().toLowerCase();
     const timerEnabled = timerPages.includes(currentPage);
     let intervalId;
@@ -75,12 +83,9 @@
         }
 
         localStorage.removeItem(storageKey);
-        localStorage.removeItem("isuDubaiUnlocked");
-        localStorage.removeItem("isuRioUnlocked");
-        localStorage.removeItem("isuNewYorkUnlocked");
-        localStorage.removeItem("isuCalgaryUnlocked");
-        localStorage.removeItem("isuAthensUnlocked");
-        localStorage.removeItem("isuGlasgowUnlocked");
+        unlockKeys.forEach(function (key) {
+            localStorage.removeItem(key);
+        });
         window.location.replace("index.html");
     }
 
@@ -96,6 +101,9 @@
     }
 
     window.startMissionTimer = function () {
+        unlockKeys.forEach(function (key) {
+            localStorage.removeItem(key);
+        });
         localStorage.setItem(storageKey, String(Date.now() + durationMs));
 
         if (intervalId !== undefined) {

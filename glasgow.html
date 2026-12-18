@@ -185,9 +185,9 @@
 
         <div id="extrapolationQuestion" class="answer-section">
             <label for="extrapolationAnswer">
-                Extrapolate the line to find the y-value at x = 0.
+                Extrapolate the line to find the x-value when y = 0.
                 <input id="extrapolationAnswer" type="number" step="any"
-                       placeholder="Estimated y-value">
+                       placeholder="Estimated x-value">
             </label>
             <button type="button" onclick="checkExtrapolation()">Check Extrapolation</button>
         </div>
@@ -257,15 +257,15 @@
 
             if (answer.value === "") {
                 answer.setAttribute("aria-invalid", "true");
-                showFeedback("Enter an estimated y-value at x = 0.");
+                showFeedback("Enter an estimated x-value at y = 0.");
                 return;
             }
 
-            const isCorrect = Math.abs(answer.valueAsNumber - 20) <= 0.5;
+            const isCorrect = Math.abs(answer.valueAsNumber - 14.3) <= 0.5;
             answer.setAttribute("aria-invalid", String(!isCorrect));
 
             if (!isCorrect) {
-                showFeedback("Not quite. Extrapolate the line to x = 0 and try again.");
+                showFeedback("Not quite. Extrapolate the line to y = 0 and try again.");
                 return;
             }
 
@@ -407,7 +407,7 @@
             "You will need to use all of the knowledge and skills you have gained throughout your journey.",
             "The graph shows attemped alien attacks over time, and the line of best fit shows the trend.",
             "As the y value decreases, the alien attacks are becoming more accurate.",
-            "Extrapolate the line of best fit to find the y-value at x = 0.",
+            "Extrapolate the line of best fit to find the x-value at y = 0.",
             "This will tell us when the alien attack will be on target",
             "Then estimate the correlation coefficient.",
             "Good luck. The fate of the world is in your hands."

@@ -88,6 +88,22 @@
 </div>
 <script>
     function updateCityUnlocks() {
+        const deadline = Number(localStorage.getItem("isuMissionDeadline"));
+        const missionActive = Number.isFinite(deadline) && deadline > Date.now();
+
+        if (!missionActive) {
+            [
+                "isuDubaiUnlocked",
+                "isuRioUnlocked",
+                "isuNewYorkUnlocked",
+                "isuCalgaryUnlocked",
+                "isuAthensUnlocked",
+                "isuGlasgowUnlocked"
+            ].forEach(function (key) {
+                localStorage.removeItem(key);
+            });
+        }
+
         const dubaiButton = document.getElementById("dubai");
         const dubaiUnlocked = localStorage.getItem("isuDubaiUnlocked") === "true";
         const rioButton = document.getElementById("rio");

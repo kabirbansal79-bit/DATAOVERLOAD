@@ -73,15 +73,15 @@
         🔒 New York
     </button>
 
+    <button id="calgary" type="button" disabled onclick="startCity('calgary')">
+        🔒 Calgary
+    </button>
+
     <button id="athens" type="button" disabled onclick="startCity('athens')">
         🔒 Athens
     </button>
 
-    <button id="london" disabled>
-        🔒 London
-    </button>
-
-    <button id="glasgow" disabled>
+    <button id="glasgow" type="button" disabled onclick="startCity('glasgow')">
         🔒 Glasgow
     </button>
 
@@ -94,8 +94,12 @@
         const rioUnlocked = localStorage.getItem("isuRioUnlocked") === "true";
         const newYorkButton = document.getElementById("newyork");
         const newYorkUnlocked = localStorage.getItem("isuNewYorkUnlocked") === "true";
+        const calgaryButton = document.getElementById("calgary");
+        const calgaryUnlocked = localStorage.getItem("isuCalgaryUnlocked") === "true";
         const athensButton = document.getElementById("athens");
         const athensUnlocked = localStorage.getItem("isuAthensUnlocked") === "true";
+        const glasgowButton = document.getElementById("glasgow");
+        const glasgowUnlocked = localStorage.getItem("isuGlasgowUnlocked") === "true";
 
         dubaiButton.disabled = !dubaiUnlocked;
         dubaiButton.textContent = dubaiUnlocked ? "Dubai" : "🔒 Dubai";
@@ -103,8 +107,12 @@
         rioButton.textContent = rioUnlocked ? "Rio de Janeiro" : "🔒 Rio de Janeiro";
         newYorkButton.disabled = !newYorkUnlocked;
         newYorkButton.textContent = newYorkUnlocked ? "New York" : "🔒 New York";
+        calgaryButton.disabled = !calgaryUnlocked;
+        calgaryButton.textContent = calgaryUnlocked ? "Calgary" : "🔒 Calgary";
         athensButton.disabled = !athensUnlocked;
         athensButton.textContent = athensUnlocked ? "Athens" : "🔒 Athens";
+        glasgowButton.disabled = !glasgowUnlocked;
+        glasgowButton.textContent = glasgowUnlocked ? "Glasgow" : "🔒 Glasgow";
     }
 
     function startCity(city) {
@@ -116,13 +124,19 @@
             window.location.href = "riodejaneiro.html";
         } else if (city === "newyork" && localStorage.getItem("isuNewYorkUnlocked") === "true") {
             window.location.href = "newyork.html";
+        } else if (city === "calgary" && localStorage.getItem("isuCalgaryUnlocked") === "true") {
+            window.location.href = "calgary.html";
         } else if (city === "athens" && localStorage.getItem("isuAthensUnlocked") === "true") {
             window.location.href = "athens.html";
+        }
+        else if (city === "glasgow" && localStorage.getItem("isuGlasgowUnlocked") === "true") {
+            window.location.href = "glasgow.html";
         }
     }
 
     updateCityUnlocks();
     window.addEventListener("pageshow", updateCityUnlocks);
 </script>
+<script src="mission-timer.js"></script>
 </body>
 </html>

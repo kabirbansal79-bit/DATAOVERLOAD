@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Breach</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         .heading {
             text-align: center;
-            color-scheme: blue;
-            transition: 0.3s;
+            max-width: 760px;
+            padding: 40px 24px;
         }
+
         body {
             margin: 0;
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background:
                 linear-gradient(rgba(5, 15, 30, 0.4), rgba(5, 15, 30, 0.6)),
                 url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80");
@@ -23,6 +31,50 @@
             color: white;
             opacity: 1;
             transition: opacity 450ms ease;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin: 0;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+        }
+
+        h1:first-child {
+            margin-bottom: 10px;
+            color: #b8d0df;
+            font-size: clamp(20px, 4vw, 30px);
+            letter-spacing: 2px;
+        }
+
+        h1:nth-child(2) {
+            margin-bottom: 34px;
+            font-size: clamp(50px, 10vw, 92px);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .heading button {
+            padding: 14px 28px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(25, 59, 86, 0.95);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .heading button:hover {
+            background: #28658a;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        .heading button:focus-visible {
+            outline: 3px solid #9edcff;
+            outline-offset: 4px;
         }
 
         body.fade-out {
@@ -33,11 +85,15 @@
             body {
                 transition: none;
             }
+
+            .heading button {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
-    <div class = "heading">
+    <div class="heading">
     <h1>The World NEEDS your HELP...</h1>
     <h1>Data Breach</h1>
     <button type="button" onclick="startExperience()">Press to play experience</button>
@@ -51,6 +107,5 @@
             }, reducedMotion ? 0 : 450);
         }
     </script>
-    <script src="mission-timer.js"></script>
 </body>
 </html>

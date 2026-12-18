@@ -3,9 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>DATA BREACH | Enter Code</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: white;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(5, 15, 30, 0.55), rgba(5, 15, 30, 0.75)),
+                url("https://images.goway.com/production/styles/article_featured_image_3xl/s3/featured_images/Aerial%20view%20of%20Singapore%20skyline%20at%20night%20near%20Marina%20Bay%2C%20Singapore_shutterstock_1116483092.jpg.webp");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .code-card {
+            width: min(100%, 620px);
+            padding: 38px;
+            border: 1px solid rgba(121, 169, 196, 0.7);
+            border-radius: 14px;
+            background: rgba(12, 28, 45, 0.94);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 6vw, 46px);
+            letter-spacing: 4px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: #c2d9e8;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .code-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1 1 260px;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid #789bb3;
+            border-radius: 8px;
+            outline: none;
+            background: rgba(15, 35, 52, 0.95);
+            color: white;
+            font-size: 17px;
+            text-transform: uppercase;
+        }
+
+        input:focus {
+            border-color: #9edcff;
+            box-shadow: 0 0 0 3px rgba(158, 220, 255, 0.15);
+        }
+
+        input::placeholder {
+            color: #b4c6d4;
+        }
+
+        button {
+            padding: 14px 24px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(25, 59, 86, 0.95);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #28658a;
+            transform: translateY(-2px);
+        }
+
+        #codeFeedback {
+            min-height: 1.5em;
+            margin: 22px 0 0;
+            color: #dce8f1;
+            line-height: 1.5;
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            text-align: left;
+        }
+
+        #nexusBox h2 {
+            margin-top: 0;
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            color: #dce8f1;
+            line-height: 1.6;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            .code-card {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <main class="code-card">
+        <h1>HACK ALIEN SERVERS</h1>
+        <p class="subtitle">OPERATION DATA BREACH</p>
+
+        <form class="code-form" onsubmit="checkCode(event)">
+            <input id="codeInputField" type="text" autocomplete="off"
+                   placeholder="Enter final code" aria-label="Final code">
+            <button type="submit">Submit Code</button>
+        </form>
+
+        <p id="codeFeedback" role="status" aria-live="polite"></p>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script>
+        const finalCode = "D8ALEAK";
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+
+        function nexusSpeak(dialogue) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+        }
+
+        function checkCode(event) {
+            event.preventDefault();
+
+            const input = document.getElementById("codeInputField");
+            const feedback = document.getElementById("codeFeedback");
+            const enteredCode = input.value.trim().toUpperCase();
+
+            if (enteredCode === "") {
+                input.setAttribute("aria-invalid", "true");
+                feedback.textContent = "Enter the final code.";
+                return;
+            }
+
+            const isCorrect = enteredCode === finalCode;
+            input.setAttribute("aria-invalid", String(!isCorrect));
+
+            if (isCorrect) {
+                feedback.textContent = "";
+                nexusSpeak([
+                    "Congratulations! You have successfully hacked the alien servers and saved the world.",
+                    "Thank you for playing Operation Data Breach!"
+                ]);
+            } else {
+                feedback.textContent = "Incorrect code. Please try again.";
+            }
+        }
+
+        nexusSpeak([
+            "Good work until now. It is now up to you to stop the aliens from taking over the world.",
+            "Enter the final code you got in Glasgow to hack the alien servers and save the world.",
+            "Good luck!"
+        ]);
+    </script>
+    <script src="mission-timer.js"></script>
 </body>
 </html>

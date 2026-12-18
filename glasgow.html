@@ -3,10 +3,419 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>DATA BREACH | Glasgow</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 220px;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 15, 30, 0.6), rgba(5, 15, 30, 0.75)),
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyftSqw_5HMiVQtDDBQxW7EV30kzVMEZN0LUg2EgQUR7xx_d-Y2jBTNj8&s=10");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            padding: 12px 22px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            text-decoration: none;
+        }
+
+        #missionContent {
+            display: none;
+            max-width: 850px;
+            margin: 70px auto 0;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .subtitle,
+        .mission-text {
+            color: #dce8f1;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px black;
+        }
+
+        .chart-container {
+            position: relative;
+            width: min(100%, 700px);
+            height: 380px;
+            margin: 24px auto;
+            padding: 12px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(15, 35, 52, 0.9);
+        }
+
+        #scatterPlot {
+            width: 100%;
+            height: 100%;
+        }
+
+        .answer-section {
+            max-width: 520px;
+            margin: 20px auto;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #789bb3;
+            border-radius: 6px;
+            outline: none;
+            background: rgba(15, 35, 52, 0.9);
+            color: white;
+        }
+
+        input:focus {
+            border-color: #9edcff;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 7px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #28658a;
+        }
+
+        #answerFeedback {
+            min-height: 1.5em;
+            color: #dce8f1;
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            color: white;
+            text-align: left;
+        }
+
+        #nexusBox h2 {
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            color: #dce8f1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        #enterCodeButton {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            #missionContent {
+                margin-top: 80px;
+            }
+
+            .chart-container {
+                height: 320px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <a class="back-btn" href="homemission.html">← City Map</a>
+
+    <main id="missionContent">
+        <h1>Glasgow - Final Challenge</h1>
+        <p class="subtitle">DATA BREACH - FINAL MISSION</p>
+        <p class="mission-text">
+            Use the scatter plot and its line of best fit to answer both questions.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="scatterPlot" role="img"
+                    aria-label="Scatter plot with a line of best fit"></canvas>
+        </div>
+
+        <div id="extrapolationQuestion" class="answer-section">
+            <label for="extrapolationAnswer">
+                Extrapolate the line to find the y-value at x = 0.
+                <input id="extrapolationAnswer" type="number" step="any"
+                       placeholder="Estimated y-value">
+            </label>
+            <button type="button" onclick="checkExtrapolation()">Check Extrapolation</button>
+        </div>
+
+        <div id="correlationQuestion" class="answer-section" style="display: none;">
+            <label for="correlationAnswer">
+                Estimate the correlation coefficient r.
+                <input id="correlationAnswer" type="number" step="any"
+                       placeholder="Estimated r value">
+            </label>
+            <button type="button" onclick="checkCorrelation()">Check Correlation</button>
+        </div>
+
+        <p id="answerFeedback" role="status" aria-live="polite"></p>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button id="nexusContinue" type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+        <button id="enterCodeButton" type="button"
+                onclick="window.location.href='entercode.html'">
+            Enter Code
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+        let nexusCompletion = function () {};
+
+        function nexusSpeak(dialogue, completion) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            nexusCompletion = completion || function () {};
+            document.getElementById("nexusBox").style.display = "block";
+            document.getElementById("nexusContinue").style.display = "block";
+            document.getElementById("enterCodeButton").style.display = "none";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            const completion = nexusCompletion;
+            nexusCompletion = function () {};
+            completion();
+        }
+
+        function showFeedback(message) {
+            document.getElementById("answerFeedback").textContent = message;
+        }
+
+        function checkExtrapolation() {
+            const answer = document.getElementById("extrapolationAnswer");
+
+            if (answer.value === "") {
+                answer.setAttribute("aria-invalid", "true");
+                showFeedback("Enter an estimated y-value at x = 0.");
+                return;
+            }
+
+            const isCorrect = Math.abs(answer.valueAsNumber - 20) <= 0.5;
+            answer.setAttribute("aria-invalid", String(!isCorrect));
+
+            if (!isCorrect) {
+                showFeedback("Not quite. Extrapolate the line to x = 0 and try again.");
+                return;
+            }
+
+            showFeedback("Correct. Now estimate the correlation coefficient.");
+            document.getElementById("extrapolationQuestion").style.display = "none";
+            document.getElementById("correlationQuestion").style.display = "block";
+        }
+
+        function checkCorrelation() {
+            const answer = document.getElementById("correlationAnswer");
+
+            if (answer.value === "") {
+                answer.setAttribute("aria-invalid", "true");
+                showFeedback("Enter an estimated correlation coefficient.");
+                return;
+            }
+
+            const isCorrect = Math.abs(answer.valueAsNumber - (-0.860)) <= 0.5;
+            answer.setAttribute("aria-invalid", String(!isCorrect));
+
+            if (!isCorrect) {
+                showFeedback("Not quite. Estimate r again.");
+                return;
+            }
+
+            showFeedback("");
+            nexusSpeak([
+                "Excellent work, Agent. You completed the final challenge.",
+                "You have the final letter of the code. The letter is K and the code is now D8ALEAK.",
+                "Use the Enter Code button to continue."
+            ], function () {
+                document.getElementById("nexusContinue").style.display = "none";
+                document.getElementById("enterCodeButton").style.display = "block";
+            });
+        }
+
+        function createFinalPlot() {
+            if (typeof Chart === "undefined") {
+                throw new Error("Chart.js did not load.");
+            }
+
+            const canvas = document.getElementById("scatterPlot");
+            const existingChart = Chart.getChart(canvas);
+            if (existingChart) {
+                existingChart.destroy();
+            }
+
+            const data = [
+                { x: 0.00, y: 20.5 },
+                { x: 0.42, y: 21.1 },
+                { x: 0.83, y: 17.4 },
+                { x: 1.25, y: 16.0 },
+                { x: 1.67, y: 12.7 },
+                { x: 2.08, y: 19.9 },
+                { x: 2.50, y: 17.0 },
+                { x: 2.92, y: 17.0 },
+                { x: 3.33, y: 13.9 },
+                { x: 3.75, y: 18.7 },
+                { x: 4.17, y: 17.4 },
+                { x: 4.58, y: 14.2 },
+                { x: 5.00, y: 12.6 },
+                { x: 5.42, y: 12.6 },
+                { x: 5.83, y: 11.0 },
+                { x: 6.25, y: 12.6 },
+                { x: 6.67, y: 10.5 },
+                { x: 7.08, y: 13.1 },
+                { x: 7.50, y: 10.2 },
+                { x: 7.92, y: 9.7 },
+                { x: 8.33, y: 14.1 },
+                { x: 8.75, y: 7.8 },
+                { x: 9.17, y: 5.1 },
+                { x: 9.58, y: 9.6 },
+                { x: 10.00, y: 2.8 }
+            ];
+
+            new Chart(canvas, {
+                type: "scatter",
+                data: {
+                    datasets: [{
+                        label: "Network Activity",
+                        data: data,
+                        backgroundColor: "#00ccff",
+                        borderColor: "#00ccff",
+                        pointRadius: 6
+                    }, {
+                        label: "Line of Best Fit",
+                        data: [
+                            { x: 0, y: 20 },
+                            { x: 10, y: 6 }
+                        ],
+                        type: "line",
+                        borderColor: "#ff5555",
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "white"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: "linear",
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Time",
+                                color: "white"
+                            },
+                            ticks: {
+                                color: "white"
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Activity Level",
+                                color: "white"
+                            },
+                            ticks: {
+                                color: "white"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        nexusSpeak([
+            "Good work, you have made it to the final stage of your mission.",
+            "This final challenge will be a true test of your skills.",
+            "You will need to use all of the knowledge and skills you have gained throughout your journey.",
+            "The graph shows attemped alien attacks over time, and the line of best fit shows the trend.",
+            "As the y value decreases, the alien attacks are becoming more accurate.",
+            "Extrapolate the line of best fit to find the y-value at x = 0.",
+            "This will tell us when the alien attack will be on target",
+            "Then estimate the correlation coefficient.",
+            "Good luck. The fate of the world is in your hands."
+        ], function () {
+            document.getElementById("missionContent").style.display = "block";
+            createFinalPlot();
+        });
+    </script>
     <script src="mission-timer.js"></script>
 </body>
 </html>

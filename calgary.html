@@ -3,10 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>DATA BREACH | Calgary</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 220px;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 15, 30, 0.55), rgba(5, 15, 30, 0.65)),
+                url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/97/bc/99/caption.jpg?w=500&h=400&s=1");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            padding: 12px 22px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 70px auto 0;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .subtitle,
+        .mission-text {
+            color: #dce8f1;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px black;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 7px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #28658a;
+            transform: translateY(-2px);
+        }
+
+        #graphOptions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #graphContainer {
+            display: none;
+            position: relative;
+            width: min(100%, 700px);
+            height: 380px;
+            margin: 24px auto;
+            padding: 12px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(15, 35, 52, 0.9);
+        }
+
+        #circleGraph {
+            width: 100%;
+            height: 100%;
+        }
+
+        #graphFeedback {
+            min-height: 1.5em;
+            color: #dce8f1;
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            color: white;
+            text-align: left;
+        }
+
+        #nexusBox h2 {
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            color: #dce8f1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            main {
+                margin-top: 80px;
+            }
+
+            #graphContainer {
+                height: 320px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <a class="back-btn" href="homemission.html">← City Map</a>
+
+    <main id="missionContent" style="display: none;">
+        <h1>Calgary</h1>
+        <p class="subtitle">MISSION 5 - DATA BREACH</p>
+
+        <div id="graphOptions">
+            <button type="button" onclick="pickGraph()">Circle Graph</button>
+            <button type="button" onclick="wrongGraphType()">Bar Graph</button>
+            <button type="button" onclick="wrongGraphType()">Line Graph</button>
+            <button type="button" onclick="wrongGraphType()">Scatter Plot</button>
+        </div>
+
+        <p class="mission-text">
+            Frequency ranges:
+            Group 1: Low frequency = 16,
+            Group 2: Medium frequency = 24,
+            Group 3: High frequency = 32,
+            Group 4: HIGH DANGER = 2.
+        </p>
+        <p class="mission-text">
+            Four groups of values are available. We want to find what fraction of reports
+            are in the HIGH DANGER range.
+        </p>
+
+        <p id="graphFeedback" role="status" aria-live="polite"></p>
+
+        <div id="graphContainer">
+            <canvas id="circleGraph" role="img"
+                    aria-label="Circle graph generated from the entered group values"></canvas>
+        </div>
+        <button id="returnToMap" type="button" style="display: none;"
+                onclick="window.location.href='homemission.html'">
+            Return to City Map
+        </button>
+    </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+        let nexusCompletion = function () {};
+        let graphFeedbackTimeout;
+
+        function showGraphFeedback(message, durationMs) {
+            const feedback = document.getElementById("graphFeedback");
+            window.clearTimeout(graphFeedbackTimeout);
+            feedback.textContent = message;
+            graphFeedbackTimeout = window.setTimeout(function () {
+                feedback.textContent = "";
+            }, durationMs || 2000);
+        }
+
+        function nexusSpeak(dialogue, completion) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            nexusCompletion = completion || function () {};
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+            const completion = nexusCompletion;
+            nexusCompletion = function () {};
+            completion();
+        }
+
+        function pickGraph() {
+            const feedback = document.getElementById("graphFeedback");
+            const groupCountText = window.prompt("How many groups of values are there?");
+
+            if (groupCountText === null) {
+                showGraphFeedback("Circle graph setup cancelled.");
+                return;
+            }
+
+            const groupCount = Number(groupCountText);
+            if (!Number.isInteger(groupCount) || groupCount < 1 || groupCount > 10) {
+                showGraphFeedback("Enter a whole number from 1 to 10.");
+                return;
+            }
+
+            const values = [];
+            const labels = groupCount === 4
+                ? ["Low frequency", "Medium frequency", "High frequency", "HIGH DANGER"]
+                : [];
+
+            for (let index = 0; index < groupCount; index++) {
+                const valueText = window.prompt(
+                    "How many values are in group " + (index + 1) + "?"
+                );
+
+                if (valueText === null) {
+                    showGraphFeedback("Circle graph setup cancelled.");
+                    return;
+                }
+
+                const value = Number(valueText);
+                if (!Number.isFinite(value) || value < 0) {
+                    showGraphFeedback(
+                        "Enter a valid value for group " + (index + 1) + "."
+                    );
+                    return;
+                }
+
+                values.push(value);
+                if (labels.length === 0) {
+                    labels.push("Group " + (index + 1));
+                }
+            }
+
+            document.getElementById("graphContainer").style.display = "block";
+            createCalgaryChart(labels, values);
+
+            const isCorrect = groupCount === 4 &&
+                values.every(function (value, index) {
+                    return value === [16, 24, 32, 2][index];
+                });
+
+            if (!isCorrect) {
+                showGraphFeedback(
+                    "Not quite. The four groups should be 16, 24, 32, and 2. Enter them again."
+                );
+                window.setTimeout(function () {
+                    pickGraph();
+                }, 2000);
+                return;
+            }
+
+            feedback.textContent = "";
+            document.getElementById("returnToMap").style.display = "none";
+            nexusSpeak([
+                "Excellent work, Agent. Your circle graph is complete.",
+                "Your new letter is E, so your code is now D8ALE",
+                "This mission is complete. Athens is now unlocked.",
+                "Continue to return to your mission, then use Return to City Map."
+            ], function () {
+                localStorage.setItem("isuAthensUnlocked", "true");
+                document.getElementById("missionContent").style.display = "block";
+                document.getElementById("returnToMap").style.display = "inline-block";
+                showGraphFeedback("Mission complete. Athens is unlocked.");
+            });
+        }
+
+        function wrongGraphType() {
+            showGraphFeedback(
+                "Choose the best graph type to show a fraction of HIGH DANGER reports.",
+                5000
+            );
+
+
+        }
+
+        nexusSpeak([
+            "Welcome to Calgary.",
+            "The steep elevation mountains have brought us different alien frequencies.",
+            "It is up to you to create the correct graph based on the data provided. The correct graph will be sent to the Canadian Military to analyze further.",
+            "First, select the correct graph type, then input the data into the graph. Once you have completed the graph, submit it to see if it is correct.",
+            "Keep in mind, we want to look at what fraction of the frequency reports are in the HIGH DANGER range."
+        ], function () {
+            document.getElementById("missionContent").style.display = "block";
+        });
+    </script>
     <script src="mission-timer.js"></script>
 </body>
 </html>

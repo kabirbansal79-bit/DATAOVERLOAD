@@ -5,18 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DATA BREACH | Athens</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 40px 20px 220px;
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
             background: linear-gradient(rgba(5, 15, 30, 0.6), rgba(5, 15, 30, 0.75)),
-                #101827;
+                url("https://www.athenstourgreece.com/wp-content/uploads/2024/04/greece-athens-night-acropolis-yay46004042-1280px.webp");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
-        a {
+        .back-btn {
             position: absolute;
             top: 25px;
             left: 25px;
@@ -27,14 +36,363 @@
             color: white;
             text-decoration: none;
         }
+
+        #missionContent {
+            display: none;
+            max-width: 850px;
+            margin: 70px auto 0;
+        }
+
+        h1 {
+            font-size: 45px;
+            letter-spacing: 5px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .subtitle,
+        .mission-text {
+            color: #dce8f1;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px black;
+        }
+
+        .chart-container {
+            position: relative;
+            width: min(100%, 700px);
+            height: 380px;
+            margin: 24px auto;
+            padding: 12px;
+            border: 1px solid #79a9c4;
+            border-radius: 8px;
+            background: rgba(15, 35, 52, 0.9);
+        }
+
+        #scatterPlot {
+            width: 100%;
+            height: 100%;
+        }
+
+        .answer-fields {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        input {
+            width: 190px;
+            padding: 13px;
+            border: 1px solid #789bb3;
+            border-radius: 6px;
+            outline: none;
+            background: rgba(15, 35, 52, 0.9);
+            color: white;
+        }
+
+        input:focus {
+            border-color: #9edcff;
+        }
+
+        .check-btn {
+            padding: 12px 22px;
+            margin: 7px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            cursor: pointer;
+        }
+
+        #answerFeedback {
+            min-height: 1.5em;
+            color: #dce8f1;
+        }
+
+        #nexusBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(750px, calc(100% - 30px));
+            padding: 20px 25px;
+            border: 1px solid #438bb4;
+            border-radius: 10px;
+            background: rgba(12, 28, 45, 0.97);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            color: white;
+            text-align: left;
+        }
+
+        #nexusBox h2 {
+            color: #54b6df;
+            letter-spacing: 3px;
+            font-size: 15px;
+        }
+
+        #nexusText {
+            color: #dce8f1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #nexusBox button {
+            display: block;
+            margin-left: auto;
+            padding: 12px 22px;
+            border: 1px solid #79a9c4;
+            border-radius: 6px;
+            background: rgba(25, 59, 86, 0.9);
+            color: white;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            #missionContent {
+                margin-top: 80px;
+            }
+
+            .chart-container {
+                height: 320px;
+            }
+        }
     </style>
 </head>
 <body>
-    <a href="homemission.html">← City Map</a>
-    <main>
+    <a class="back-btn" href="homemission.html">← City Map</a>
+
+    <main id="missionContent">
         <h1>Athens</h1>
-        <p>Mission unlocked. Athens mission content is coming soon.</p>
+        <p class="subtitle">DATA BREACH - MISSION 6</p>
+        <p class="mission-text">
+            The scatter plot shows alien attack reports over time.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="scatterPlot" role="img"
+                    aria-label="Scatter plot of attack frequency by time in hours"></canvas>
+        </div>
+
+        <p class="mission-text">Read three points from the scatter plot and enter their frequencies.</p>
+        <div class="answer-fields">
+            <label for="pointOne">At 5 hrs
+                <input id="pointOne" type="number" step="1" placeholder="Frequency">
+            </label>
+            <label for="pointTwo">At 7 hrs
+                <input id="pointTwo" type="number" step="1" placeholder="Frequency">
+            </label>
+            <label for="pointThree">At 8 hrs
+                <input id="pointThree" type="number" step="1" placeholder="Frequency">
+            </label>
+            <P>Based on the data, interpolate the frequency 0530 hrs, 5.5 hrs after midnight </P>
+            <label for="pointFour">At 5.5 hrs
+                <input id="pointFour" type="number" step="1" placeholder="Interpolated Frequency">
+            </label>
+        </div>
+        <button class="check-btn" type="button" onclick="checkScatterAnswers()">Check Answers</button>
+        <p id="answerFeedback" role="status" aria-live="polite"></p>
     </main>
+
+    <div id="nexusBox" style="display: none;">
+        <h2>NEXUS</h2>
+        <p id="nexusText" aria-live="polite"></p>
+        <button type="button" onclick="nextNexusMessage()">CONTINUE →</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        let nexusMessages = [];
+        let nexusMessageIndex = 0;
+        let nexusCompletion = function () {};
+
+        function nexusSpeak(dialogue, completion) {
+            nexusMessages = dialogue;
+            nexusMessageIndex = 0;
+            nexusCompletion = completion || function () {};
+            document.getElementById("nexusBox").style.display = "block";
+            showNexusMessage();
+        }
+
+        function showNexusMessage() {
+            document.getElementById("nexusText").textContent =
+                nexusMessages[nexusMessageIndex];
+        }
+
+        function nextNexusMessage() {
+            nexusMessageIndex++;
+
+            if (nexusMessageIndex < nexusMessages.length) {
+                showNexusMessage();
+                return;
+            }
+
+            document.getElementById("nexusBox").style.display = "none";
+            const completion = nexusCompletion;
+            nexusCompletion = function () {};
+            completion();
+        }
+
+        function checkScatterAnswers() {
+            const answers = [
+                { label: "5-hour point", id: "pointOne", expected: 29 },
+                { label: "7-hour point", id: "pointTwo", expected: 40 },
+                { label: "8-hour point", id: "pointThree", expected: 45 },
+                { label: "5.5-hour point", id: "pointFour", expected: 32 }
+            ];
+            const feedback = document.getElementById("answerFeedback");
+            const missingAnswers = answers.filter(function (answer) {
+                return document.getElementById(answer.id).value === "";
+            });
+
+            if (missingAnswers.length > 0) {
+                answers.forEach(function (answer) {
+                    const input = document.getElementById(answer.id);
+                    if (input.value === "") {
+                        input.setAttribute("aria-invalid", "true");
+                    } else {
+                        input.removeAttribute("aria-invalid");
+                    }
+                });
+                feedback.textContent = "Enter the " +
+                    missingAnswers.map(function (answer) {
+                        return answer.label;
+                    }).join(", ") + " value" +
+                    (missingAnswers.length === 1 ? "" : "s") + ".";
+                return;
+            }
+
+            const incorrectAnswers = answers.filter(function (answer) {
+                const input = document.getElementById(answer.id);
+                const isCorrect = input.valueAsNumber === answer.expected;
+                input.setAttribute("aria-invalid", String(!isCorrect));
+                return !isCorrect;
+            });
+
+            if (incorrectAnswers.length > 0) {
+                feedback.textContent = "Not quite. Check the " +
+                    incorrectAnswers.map(function (answer) {
+                        return answer.label;
+                    }).join(", ") + ".";
+                return;
+            }
+
+            feedback.textContent = "";
+            document.getElementById("missionContent").style.display = "none";
+            nexusSpeak([
+                "Excellent work, Agent. You read all four points correctly.",
+                "Your Athens data analysis is complete.",
+                "Your new letter is A, so your code is now D8ALEA",
+                "Return to the city map for your FINAL mission."
+            ], function () {
+                localStorage.setItem("isuGlasgowUnlocked", "true");
+                document.getElementById("missionContent").style.display = "block";
+                feedback.textContent = "All four points are correct.";
+            });
+        }
+
+        function createScatterPlot() {
+            if (typeof Chart === "undefined") {
+                throw new Error("Chart.js did not load, so the Athens scatter plot cannot be displayed.");
+            }
+
+            const canvas = document.getElementById("scatterPlot");
+            const existingChart = Chart.getChart(canvas);
+            if (existingChart) {
+                existingChart.destroy();
+            }
+
+            new Chart(canvas, {
+                type: "scatter",
+                data: {
+                    datasets: [{
+                        label: "Attack Reports",
+                        data: [
+                            { x: 1, y: 12 },
+                            { x: 1, y: 15 },
+                            { x: 2, y: 17 },
+                            { x: 2, y: 18 },
+                            { x: 3, y: 20 },
+                            { x: 3, y: 22 },
+                            { x: 4, y: 25 },
+                            { x: 4, y: 27 },
+                            { x: 5, y: 29 },
+                            { x: 6, y: 35 },
+                            { x: 7, y: 40 },
+                            { x: 8, y: 45 }
+                        ],
+                        backgroundColor: "#00ccff",
+                        borderColor: "#00ccff",
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "white"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: "linear",
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Time (hrs after midnight)",
+                                color: "white"
+                            },
+                            ticks: {
+                                color: "white"
+                            },
+                            grid: {
+                                color: "rgba(255, 255, 255, 0.2)"
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Frequency of Attack",
+                                color: "white"
+                            },
+                            ticks: {
+                                color: "white"
+                            },
+                            grid: {
+                                color: "rgba(255, 255, 255, 0.2)"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        nexusSpeak([
+            "Here in Athens, the aliens have attacked online bank accounts.",
+            "Our systems have created a scatter plot with data from the break-in.",
+            "It is up to you to collect data from the scatter plot and investigate further.",
+            "Enter correct values for frequences to send to the UN, giving them the information they need to prevent the next attack.",
+            "Good luck!"
+
+        ], function () {
+            document.getElementById("missionContent").style.display = "block";
+            createScatterPlot();
+        });
+    </script>
     <script src="mission-timer.js"></script>
 </body>
 </html>

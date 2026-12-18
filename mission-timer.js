@@ -1,6 +1,19 @@
 (function () {
     const storageKey = "isuMissionDeadline";
     const durationMs = 20 * 60 * 1000;
+    const timerPages = [
+        "homemission.html",
+        "newdehli.html",
+        "dubai.html",
+        "riodejaneiro.html",
+        "newyork.html",
+        "calgary.html",
+        "athens.html",
+        "glasgow.html",
+        "entercode.html"
+    ];
+    const currentPage = window.location.pathname.split("/").pop().toLowerCase();
+    const timerEnabled = timerPages.includes(currentPage);
     let intervalId;
     let isExpiring = false;
 
@@ -14,7 +27,7 @@
             timer.setAttribute("aria-label", "Mission time remaining");
             timer.style.cssText = [
                 "position:fixed",
-                "top:16px",
+                "bottom:16px",
                 "right:16px",
                 "z-index:10000",
                 "padding:10px 14px",
@@ -50,7 +63,6 @@
         timer.textContent = "Time remaining: " + minutes + ":" + seconds;
         timer.style.borderColor = remainingSeconds <= 60 ? "#ff7070" : "#79a9c4";
     }
-
     function expireMission() {
         if (isExpiring) {
             return;
@@ -66,12 +78,14 @@
         localStorage.removeItem("isuDubaiUnlocked");
         localStorage.removeItem("isuRioUnlocked");
         localStorage.removeItem("isuNewYorkUnlocked");
+        localStorage.removeItem("isuCalgaryUnlocked");
         localStorage.removeItem("isuAthensUnlocked");
+        localStorage.removeItem("isuGlasgowUnlocked");
         window.location.replace("index.html");
     }
 
     function showTimer() {
-        if (!localStorage.getItem(storageKey)) {
+        if (!timerEnabled || !localStorage.getItem(storageKey)) {
             return;
         }
 
@@ -89,7 +103,9 @@
             intervalId = undefined;
         }
 
-        showTimer();
+        if (timerEnabled) {
+            showTimer();
+        }
     };
 
     if (document.readyState === "loading") {

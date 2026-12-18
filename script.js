@@ -56,3 +56,55 @@ function createRioChart() {
         }
     });
 }
+
+function createCalgaryChart(labels, values) {
+    if (typeof Chart === "undefined") {
+        throw new Error("Chart.js did not load, so the Calgary circle graph cannot be displayed.");
+    }
+
+    const canvas = document.getElementById("circleGraph");
+    if (!canvas) {
+        throw new Error("The Calgary circle graph canvas is missing.");
+    }
+
+    const existingChart = Chart.getChart(canvas);
+    if (existingChart) {
+        existingChart.destroy();
+    }
+
+    new Chart(canvas, {
+        type: "pie",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Frequency",
+                data: values,
+                backgroundColor: [
+                    "#1685db",
+                    "#54b6df",
+                    "#79a9c4",
+                    "#ff7070",
+                    "#9edcff",
+                    "#86c98f",
+                    "#e3b85c",
+                    "#c084fc",
+                    "#f0a6ca",
+                    "#b8d0df"
+                ],
+                borderColor: "#101827",
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#ffffff"
+                    }
+                }
+            }
+        }
+    });
+}
